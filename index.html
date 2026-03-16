@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scales Farmstead | Market Trends 2019–2026 | Jason Kaczmarski Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #d81f26;
+  --blue: #1f4fa3;
+  --blue-dark: #163d82;
+  --blue-mid: #2d57a5;
+  --blue-light: #eef3ff;
+  --gold: #f0b429;
+  --gold-light: #fef9ec;
+  --text: #1a1a2e;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg: #f7f8fc;
+  --white: #ffffff;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--red);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header img { max-width: 200px; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  color: white;
+  padding: 52px 20px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .7;
+  margin-bottom: 12px;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  position: relative;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: 15px;
+  opacity: .8;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* ── STAT STRIP ── */
+.stat-strip {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+}
+.stat-strip-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  divide: 1px solid var(--border);
+}
+.stat-item {
+  padding: 22px 24px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.stat-item:last-child { border-right: none; }
+.stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-change {
+  font-size: 12px;
+  font-weight: 600;
+  color: #16a34a;
+}
+.stat-change.down { color: #dc2626; }
+.stat-note {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 1060px;
+  margin: 36px auto 60px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 2px 20px rgba(0,0,0,.07);
+  overflow: hidden;
+}
+.card-header {
+  padding: 22px 28px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.card-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.chart-wrap {
+  padding: 20px 28px 24px;
+  position: relative;
+}
+
+/* ── METRIC TABS ── */
+.tab-bar {
+  display: flex;
+  gap: 0;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.tab-btn {
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.tab-btn:hover { color: var(--blue); }
+.tab-btn.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+/* ── YEAR SLIDER ── */
+.slider-section {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 2px 20px rgba(0,0,0,.07);
+  overflow: hidden;
+}
+.slider-header {
+  padding: 22px 28px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.slider-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.slider-header p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.year-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.year-tabs::-webkit-scrollbar { display: none; }
+.year-tab {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+}
+.year-tab:hover { color: var(--blue); background: var(--blue-light); }
+.year-tab.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  background: var(--blue-light);
+}
+.year-tab .badge {
+  display: inline-block;
+  font-size: 9px;
+  background: var(--gold);
+  color: var(--text);
+  border-radius: 99px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.year-panel {
+  display: none;
+  padding: 28px;
+  animation: fadeIn .25s ease;
+}
+.year-panel.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.year-panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.year-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.year-stat-box {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+}
+.year-stat-box .ys-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.year-stat-box .ys-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+}
+.year-stat-box .ys-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.year-context {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  padding: 16px;
+  background: var(--gold-light);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 16px;
+}
+.year-context strong { color: var(--text); }
+
+.view-report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.view-report-btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+.view-report-btn svg { width: 14px; height: 14px; }
+
+/* ── CTA CARD ── */
+.cta-card {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-card::before {
+  content: '🏠';
+  position: absolute;
+  font-size: 180px;
+  opacity: .05;
+  right: -30px;
+  bottom: -40px;
+  pointer-events: none;
+}
+.cta-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.cta-card h2 em { font-style: italic; color: var(--gold); }
+.cta-card p {
+  font-size: 15px;
+  opacity: .85;
+  max-width: 480px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+.cta-btn {
+  display: inline-block;
+  background: white;
+  color: var(--blue);
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.cta-btn:hover {
+  background: var(--gold);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+.cta-sub {
+  font-size: 12px;
+  opacity: .6;
+  margin-top: 12px;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  padding: 18px 20px;
+  font-size: 13px;
+}
+.footer a { color: var(--gold); text-decoration: none; }
+.footer .disclaimer {
+  margin-top: 8px;
+  font-size: 10px;
+  opacity: .55;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .stat-strip-inner { grid-template-columns: 1fr 1fr; }
+  .stat-item:nth-child(2) { border-right: none; }
+  .year-panel-grid { grid-template-columns: 1fr; }
+  .cta-card { padding: 28px 20px; }
+  .chart-wrap { padding: 16px 12px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <img src="https://kvcore-library.s3.amazonaws.com/remax1stchoice8207/images/03b9616f75a8e185d56a93c799829fdf.png" alt="RE/MAX 1st Choice – Jason Kaczmarski Team">
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Nolensville, TN &nbsp;·&nbsp; Real Estate Trends</div>
+  <h1>Scales Farmstead<br><em>Market History</em></h1>
+  <p class="hero-sub">Eight years of closed sales data — 2019 through early 2026 — in one place. See how this neighborhood has grown, and what it means for buyers and sellers today.</p>
+</div>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-strip-inner">
+    <div class="stat-item">
+      <div class="stat-label">Total Sales (2019–2026)</div>
+      <div class="stat-value">281</div>
+      <div class="stat-note">Closed transactions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Median Price Growth</div>
+      <div class="stat-value">+66%</div>
+      <div class="stat-change">↑ $599,945 → $995,000</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Price/SF Growth</div>
+      <div class="stat-value">+61%</div>
+      <div class="stat-change">↑ $177 → $284/sf (2025)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Market Peak (Avg)</div>
+      <div class="stat-value">2023</div>
+      <div class="stat-note">$1,085,313 avg sale price</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- MULTI-METRIC CHART CARD -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Price Trends Over Time</div>
+        <div class="card-subtitle">Select a metric below to explore each data series</div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchChart('price')">Avg vs. Median Price</button>
+      <button class="tab-btn" onclick="switchChart('ppsf')">Price Per Sq Ft</button>
+      <button class="tab-btn" onclick="switchChart('dom')">Days on Market</button>
+      <button class="tab-btn" onclick="switchChart('volume')">Sales Volume</button>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="mainChart" height="320"></canvas>
+    </div>
+  </div>
+
+  <!-- YEAR-BY-YEAR DEEP DIVE -->
+  <div class="slider-section">
+    <div class="slider-header">
+      <h2>Year-by-Year Breakdown</h2>
+      <p>Select a year to see full stats and access the complete Realtracs report</p>
+    </div>
+
+    <div class="year-tabs">
+      <button class="year-tab active" onclick="showYear('2019')">2019</button>
+      <button class="year-tab" onclick="showYear('2020')">2020</button>
+      <button class="year-tab" onclick="showYear('2021')">2021</button>
+      <button class="year-tab" onclick="showYear('2022')">2022</button>
+      <button class="year-tab" onclick="showYear('2023')">2023</button>
+      <button class="year-tab" onclick="showYear('2024')">2024</button>
+      <button class="year-tab" onclick="showYear('2025')">2025</button>
+      <button class="year-tab" onclick="showYear('2026')">2026 <span class="badge">YTD</span></button>
+    </div>
+
+    <!-- 2019 -->
+    <div class="year-panel active" id="panel-2019">
+      <div class="year-panel-grid">
+        <div>
+          <div class="year-stats">
+            <div class="year-stat-box">
+              <div class="ys-label">Sales Count</div>
+              <div class="ys-value">49</div>
+              <div class="ys-sub">Closed transactions</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Sale Price</div>
+              <div class="ys-value">$605K</div>
+              <div class="ys-sub">$605,134</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Median Sale Price</div>
+              <div class="ys-value">$600K</div>
+              <div class="ys-sub">$599,945</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Price / SF</div>
+              <div class="ys-value">$181</div>
+              <div class="ys-sub">Median: $177/sf</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Days on Market</div>
+              <div class="ys-value">30</div>
+              <div class="ys-sub">Median: 6 days</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Price Range</div>
+              <div class="ys-value" style="font-size:15px;">$407K–$880K</div>
+              <div class="ys-sub">Low to high</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="year-context">
+            <strong>2019 — The Foundation Year.</strong> Scales Farmstead was actively building out, with 49 closings across a wide price range. New construction dominated the sales, with prices tightly clustered around the high $500s–low $600s. Median DOM of just 6 days shows even in the early days, demand was strong. Average and median prices were nearly identical — a sign of a well-balanced, developing market.
+          </div>
+          <a class="view-report-btn" href="https://go.realtracs.com/1fqA12I" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L6 8l3 3 5-6"/><rect x="1" y="1" width="14" height="14" rx="2"/></svg>
+            View Full 2019 Report on Realtracs
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2020 -->
+    <div class="year-panel" id="panel-2020">
+      <div class="year-panel-grid">
+        <div>
+          <div class="year-stats">
+            <div class="year-stat-box">
+              <div class="ys-label">Sales Count</div>
+              <div class="ys-value">75</div>
+              <div class="ys-sub">Closed transactions</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Sale Price</div>
+              <div class="ys-value">$655K</div>
+              <div class="ys-sub">$655,290</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Median Sale Price</div>
+              <div class="ys-value">$660K</div>
+              <div class="ys-sub">$659,998</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Price / SF</div>
+              <div class="ys-value">$190</div>
+              <div class="ys-sub">Median: $192/sf</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Days on Market</div>
+              <div class="ys-value">24</div>
+              <div class="ys-sub">Median: 5 days</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Price Range</div>
+              <div class="ys-value" style="font-size:15px;">$460K–$835K</div>
+              <div class="ys-sub">Low to high</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="year-context">
+            <strong>2020 — Breakout Year.</strong> Volume jumped to 75 sales — the highest of any year on record — as remote work and low mortgage rates pushed buyers into suburban Nashville in force. Average prices rose 8% over 2019 and the median crossed $660K. Despite the pandemic, this was one of the most active years the neighborhood has seen, with a median DOM of just 5 days.
+          </div>
+          <a class="view-report-btn" href="https://go.realtracs.com/1fq9s29" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L6 8l3 3 5-6"/><rect x="1" y="1" width="14" height="14" rx="2"/></svg>
+            View Full 2020 Report on Realtracs
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2021 -->
+    <div class="year-panel" id="panel-2021">
+      <div class="year-panel-grid">
+        <div>
+          <div class="year-stats">
+            <div class="year-stat-box">
+              <div class="ys-label">Sales Count</div>
+              <div class="ys-value">75</div>
+              <div class="ys-sub">Closed transactions</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Sale Price</div>
+              <div class="ys-value">$792K</div>
+              <div class="ys-sub">$792,333</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Median Sale Price</div>
+              <div class="ys-value">$761K</div>
+              <div class="ys-sub">$761,278</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Price / SF</div>
+              <div class="ys-value">$222</div>
+              <div class="ys-sub">Median: $224/sf</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Days on Market</div>
+              <div class="ys-value">10</div>
+              <div class="ys-sub">Median: 0 days</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Price Range</div>
+              <div class="ys-value" style="font-size:15px;">$526K–$1.16M</div>
+              <div class="ys-sub">Low to high</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="year-context">
+            <strong>2021 — The Frenzy.</strong> The Nashville market went into overdrive. Average prices surged 21% in a single year, median DOM hit zero — meaning homes routinely went under contract before even officially accumulating a day on market. The first million-dollar-plus sales appeared in the neighborhood. Competition was fierce, and sellers held all the leverage.
+          </div>
+          <a class="view-report-btn" href="https://go.realtracs.com/1fqAEBy" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L6 8l3 3 5-6"/><rect x="1" y="1" width="14" height="14" rx="2"/></svg>
+            View Full 2021 Report on Realtracs
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2022 -->
+    <div class="year-panel" id="panel-2022">
+      <div class="year-panel-grid">
+        <div>
+          <div class="year-stats">
+            <div class="year-stat-box">
+              <div class="ys-label">Sales Count</div>
+              <div class="ys-value">35</div>
+              <div class="ys-sub">Closed transactions</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Sale Price</div>
+              <div class="ys-value">$988K</div>
+              <div class="ys-sub">$987,806</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Median Sale Price</div>
+              <div class="ys-value">$969K</div>
+              <div class="ys-sub">$969,045</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Price / SF</div>
+              <div class="ys-value">$290</div>
+              <div class="ys-sub">Median: $290/sf</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Days on Market</div>
+              <div class="ys-value">12</div>
+              <div class="ys-sub">Median: 0 days</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Price Range</div>
+              <div class="ys-value" style="font-size:15px;">$688K–$1.40M</div>
+              <div class="ys-sub">Low to high</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="year-context">
+            <strong>2022 — Price Peak, Volume Drop.</strong> Rising mortgage rates cut transaction volume nearly in half (35 sales vs. 75), but prices kept climbing — crossing the $1M average threshold for the first time. The gap between average ($988K) and median ($969K) stayed tight, suggesting genuine broad appreciation rather than a few outlier sales. Buyers who stretched in 2021 were validated.
+          </div>
+          <a class="view-report-btn" href="https://go.realtracs.com/1fqAJ5b" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L6 8l3 3 5-6"/><rect x="1" y="1" width="14" height="14" rx="2"/></svg>
+            View Full 2022 Report on Realtracs
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2023 -->
+    <div class="year-panel" id="panel-2023">
+      <div class="year-panel-grid">
+        <div>
+          <div class="year-stats">
+            <div class="year-stat-box">
+              <div class="ys-label">Sales Count</div>
+              <div class="ys-value">13</div>
+              <div class="ys-sub">Closed transactions</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Sale Price</div>
+              <div class="ys-value">$1.09M</div>
+              <div class="ys-sub">$1,085,313</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Median Sale Price</div>
+              <div class="ys-value">$950K</div>
+              <div class="ys-sub">$949,900</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Price / SF</div>
+              <div class="ys-value">$299</div>
+              <div class="ys-sub">Median: $297/sf</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Days on Market</div>
+              <div class="ys-value">31</div>
+              <div class="ys-sub">Median: 20 days</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Price Range</div>
+              <div class="ys-value" style="font-size:15px;">$811K–$1.70M</div>
+              <div class="ys-sub">Low to high</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="year-context">
+            <strong>2023 — Frozen Market.</strong> Only 13 sales closed — the lowest volume on record — as 7%+ mortgage rates sidelined both buyers and would-be sellers who didn't want to give up their locked-in rates. But prices held firm: the average hit a record $1.09M, driven partly by larger homes transacting. The wide average-vs-median gap ($135K) reflects a handful of high-end outliers. Homes worth buying still sold quickly.
+          </div>
+          <a class="view-report-btn" href="https://go.realtracs.com/1fqAVA3" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L6 8l3 3 5-6"/><rect x="1" y="1" width="14" height="14" rx="2"/></svg>
+            View Full 2023 Report on Realtracs
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="year-panel" id="panel-2024">
+      <div class="year-panel-grid">
+        <div>
+          <div class="year-stats">
+            <div class="year-stat-box">
+              <div class="ys-label">Sales Count</div>
+              <div class="ys-value">16</div>
+              <div class="ys-sub">Closed transactions</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Sale Price</div>
+              <div class="ys-value">$1.04M</div>
+              <div class="ys-sub">$1,043,207</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Median Sale Price</div>
+              <div class="ys-value">$979K</div>
+              <div class="ys-sub">$979,414</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Price / SF</div>
+              <div class="ys-value">$295</div>
+              <div class="ys-sub">Median: $291/sf</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Days on Market</div>
+              <div class="ys-value">24</div>
+              <div class="ys-sub">Median: 6 days</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Price Range</div>
+              <div class="ys-value" style="font-size:15px;">$790K–$1.63M</div>
+              <div class="ys-sub">Low to high</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="year-context">
+            <strong>2024 — Steady at New Heights.</strong> Volume ticked up slightly to 16 sales as rates began to ease from their peak. Prices stabilized in the high $900s–low $1M range — essentially flat from 2023 on a median basis, which is actually a healthy sign after years of rapid appreciation. The neighborhood has established a clear price floor well above $800K for move-up homes. Buyers gained a bit more room to negotiate.
+          </div>
+          <a class="view-report-btn" href="https://go.realtracs.com/1fqAa40" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L6 8l3 3 5-6"/><rect x="1" y="1" width="14" height="14" rx="2"/></svg>
+            View Full 2024 Report on Realtracs
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2025 -->
+    <div class="year-panel" id="panel-2025">
+      <div class="year-panel-grid">
+        <div>
+          <div class="year-stats">
+            <div class="year-stat-box">
+              <div class="ys-label">Sales Count</div>
+              <div class="ys-value">15</div>
+              <div class="ys-sub">Closed transactions</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Sale Price</div>
+              <div class="ys-value">$1.07M</div>
+              <div class="ys-sub">$1,067,693</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Median Sale Price</div>
+              <div class="ys-value">$995K</div>
+              <div class="ys-sub">$995,000</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Price / SF</div>
+              <div class="ys-value">$299</div>
+              <div class="ys-sub">Median: $297/sf</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Days on Market</div>
+              <div class="ys-value">36</div>
+              <div class="ys-sub">Median: 29 days</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Price Range</div>
+              <div class="ys-value" style="font-size:15px;">$779K–$1.48M</div>
+              <div class="ys-sub">Low to high</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="year-context">
+            <strong>2025 — Quietly Strong.</strong> Median prices crossed back near $1M with 15 closings. Average DOM crept up to 36 days, reflecting a more patient buyer pool — but still well within normal market range. The consistent $295–$299/sf price-per-foot figure across 2023–2025 suggests the neighborhood has found its equilibrium. Sellers pricing correctly are still finding buyers.
+          </div>
+          <a class="view-report-btn" href="https://go.realtracs.com/1fqAi7R" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L6 8l3 3 5-6"/><rect x="1" y="1" width="14" height="14" rx="2"/></svg>
+            View Full 2025 Report on Realtracs
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026 -->
+    <div class="year-panel" id="panel-2026">
+      <div class="year-panel-grid">
+        <div>
+          <div class="year-stats">
+            <div class="year-stat-box">
+              <div class="ys-label">Sales Count</div>
+              <div class="ys-value">3</div>
+              <div class="ys-sub">YTD (through Mar 2026)</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Sale Price</div>
+              <div class="ys-value">$940K</div>
+              <div class="ys-sub">$939,667</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Median Sale Price</div>
+              <div class="ys-value">$915K</div>
+              <div class="ys-sub">$915,000</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Price / SF</div>
+              <div class="ys-value">$288</div>
+              <div class="ys-sub">Median: $284/sf</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Avg Days on Market</div>
+              <div class="ys-value">26</div>
+              <div class="ys-sub">Median: 6 days</div>
+            </div>
+            <div class="year-stat-box">
+              <div class="ys-label">Price Range</div>
+              <div class="ys-value" style="font-size:15px;">$779K–$1.13M</div>
+              <div class="ys-sub">3 sales YTD</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="year-context">
+            <strong>2026 — Early Days (YTD).</strong> Only 3 sales through March 2026, so read these numbers with caution — small sample sizes can skew the averages significantly. That said, a $915K median and $284/sf are right in line with the 2024–2025 trend. The market remains active for well-priced homes. Check back as the year progresses for a more complete picture.
+          </div>
+          <a class="view-report-btn" href="https://go.realtracs.com/1fqAvBR" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L6 8l3 3 5-6"/><rect x="1" y="1" width="14" height="14" rx="2"/></svg>
+            View Full 2026 YTD Report on Realtracs
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /slider-section -->
+
+  <!-- CTA -->
+  <div class="cta-card">
+    <h2>Thinking About <em>Buying or Selling</em><br>in Scales Farmstead?</h2>
+    <p>This data tells a story — but your home's story is unique. Get a personalized analysis based on your specific situation, timeline, and goals.</p>
+    <a class="cta-btn" href="https://the-jason-kaczmarski-team-springfield-tn.remax.com/ask/9539cc58d5c28bd9c77d6755120798e0">
+      Talk to Jason →
+    </a>
+    <div class="cta-sub">Free consultation &nbsp;·&nbsp; No obligation &nbsp;·&nbsp; Responds same day</div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<div class="footer">
+  Jason Kaczmarski &nbsp;•&nbsp; RE/MAX 1st Choice &nbsp;•&nbsp;
+  <a href="tel:6153847355">615-384-7355</a>
+  <div class="disclaimer">
+    Data sourced from Realtracs MLS. Information believed to be accurate but not guaranteed. © 2026 Realtracs, Inc.
+    All figures represent closed residential sales within the Scales Farmstead subdivision, Nolensville, TN.
+    Report prepared by Jason Kaczmarski, RE/MAX 1st Choice.
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const years = ['2019','2020','2021','2022','2023','2024','2025','2026*'];
+const avgPrice  = [605134, 655290, 792333, 987806, 1085313, 1043207, 1067693, 939667];
+const medPrice  = [599945, 659998, 761278, 969045,  949900,  979414,  995000,  915000];
+const avgPPSF   = [180.54, 190.45, 222.29, 290.35, 299.39, 294.78, 299.34, 288.18];
+const medPPSF   = [176.78, 191.58, 223.62, 289.59, 296.60, 291.11, 297.46, 284.20];
+const avgDOM    = [30, 24, 10, 12, 31, 24, 36, 26];
+const salesVol  = [49, 75, 75, 35, 13, 16, 15, 3];
+
+// ── CHART SETUP ──
+const ctx = document.getElementById('mainChart').getContext('2d');
+
+const chartConfigs = {
+  price: {
+    datasets: [
+      {
+        label: 'Avg Sale Price',
+        data: avgPrice,
+        borderColor: '#1f4fa3',
+        backgroundColor: 'rgba(31,79,163,0.08)',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#1f4fa3',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: true,
+        tension: 0.35
+      },
+      {
+        label: 'Median Sale Price',
+        data: medPrice,
+        borderColor: '#f0b429',
+        backgroundColor: 'rgba(240,180,41,0.06)',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#f0b429',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: false,
+        tension: 0.35,
+        borderDash: [6,3]
+      }
+    ],
+    yFormat: v => '$' + (v >= 1000000 ? (v/1000000).toFixed(2) + 'M' : (v/1000).toFixed(0) + 'K'),
+    tooltipFormat: v => '$' + Math.round(v).toLocaleString()
+  },
+  ppsf: {
+    datasets: [
+      {
+        label: 'Avg $/SF',
+        data: avgPPSF,
+        borderColor: '#1f4fa3',
+        backgroundColor: 'rgba(31,79,163,0.08)',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#1f4fa3',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: true,
+        tension: 0.35
+      },
+      {
+        label: 'Median $/SF',
+        data: medPPSF,
+        borderColor: '#f0b429',
+        backgroundColor: 'transparent',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#f0b429',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: false,
+        tension: 0.35,
+        borderDash: [6,3]
+      }
+    ],
+    yFormat: v => '$' + v.toFixed(0),
+    tooltipFormat: v => '$' + v.toFixed(2) + '/sf'
+  },
+  dom: {
+    datasets: [
+      {
+        label: 'Avg Days on Market',
+        data: avgDOM,
+        borderColor: '#d81f26',
+        backgroundColor: 'rgba(216,31,38,0.08)',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#d81f26',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: true,
+        tension: 0.35
+      }
+    ],
+    yFormat: v => v + ' days',
+    tooltipFormat: v => v + ' days avg'
+  },
+  volume: {
+    datasets: [
+      {
+        label: 'Closed Sales',
+        data: salesVol,
+        backgroundColor: years.map((_, i) => i === 7 ? 'rgba(240,180,41,0.5)' : 'rgba(31,79,163,0.75)'),
+        borderColor: years.map((_, i) => i === 7 ? '#f0b429' : '#1f4fa3'),
+        borderWidth: 2,
+        borderRadius: 6,
+        type: 'bar'
+      }
+    ],
+    yFormat: v => v,
+    tooltipFormat: v => v + ' sales'
+  }
+};
+
+let currentChart = null;
+let currentType = 'price';
+
+function buildChart(type) {
+  if (currentChart) currentChart.destroy();
+  const cfg = chartConfigs[type];
+  currentChart = new Chart(ctx, {
+    type: type === 'volume' ? 'bar' : 'line',
+    data: { labels: years, datasets: cfg.datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          position: 'top',
+          align: 'end',
+          labels: {
+            font: { family: "'DM Sans', sans-serif", size: 12 },
+            color: '#64748b',
+            usePointStyle: true,
+            pointStyleWidth: 10,
+            padding: 20
+          }
+        },
+        tooltip: {
+          backgroundColor: '#1a1a2e',
+          titleColor: '#f0b429',
+          bodyColor: 'white',
+          padding: 12,
+          cornerRadius: 8,
+          titleFont: { family: "'DM Sans', sans-serif", weight: '600' },
+          bodyFont: { family: "'DM Sans', sans-serif" },
+          callbacks: {
+            label: ctx => ' ' + ctx.dataset.label + ': ' + cfg.tooltipFormat(ctx.parsed.y)
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: {
+            font: { family: "'DM Sans', sans-serif", size: 12 },
+            color: '#64748b'
+          }
+        },
+        y: {
+          grid: { color: 'rgba(0,0,0,.05)' },
+          ticks: {
+            font: { family: "'DM Sans', sans-serif", size: 11 },
+            color: '#64748b',
+            callback: v => cfg.yFormat(v)
+          }
+        }
+      }
+    }
+  });
+}
+
+function switchChart(type) {
+  currentType = type;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  buildChart(type);
+}
+
+// ── YEAR TABS ──
+function showYear(year) {
+  document.querySelectorAll('.year-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + year).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── INIT ──
+window.addEventListener('load', () => buildChart('price'));
+</script>
+</body>
+</html>
